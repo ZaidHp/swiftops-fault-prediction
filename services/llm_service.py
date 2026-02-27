@@ -13,7 +13,6 @@ def generate_incident_report(log_texts: list) -> str:
         return "No log data provided for analysis."
 
     formatted_logs = "\n".join([f"{i+1}. {log}" for i, log in enumerate(log_texts)])
-    print(f"Formatted Logs for LLM:\n{formatted_logs}\n")
     
     prompt = f"""
     You are 'SwiftOps', an expert DevOps AI Assistant. 

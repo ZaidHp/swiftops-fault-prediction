@@ -9,6 +9,7 @@ class PredictionRequest(BaseModel):
     db_name: str
     table_name: str
     incoming_log_key: int
+    sequence_override: list[int] | None = None  
 
 class PredictionResponse(BaseModel):
     is_fault: bool

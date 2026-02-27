@@ -16,7 +16,7 @@ def get_table_data():
         conn = psycopg2.connect(**DB_CONFIG)
         cursor = conn.cursor()
 
-        query = sql.SQL("SELECT * FROM {}").format(
+        query = sql.SQL("SELECT * FROM {}").format(  #SELECT log_key FROM historical_logs LIMIT 11
             sql.Identifier(TABLE_NAME)
         )
         cursor.execute(query)

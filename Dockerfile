@@ -1,4 +1,3 @@
-# Use a slim Python image to keep the container size down
 FROM python:3.12-slim
 
 # Prevent Python from writing pyc files to disk and buffering stdout/stderr

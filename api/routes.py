@@ -26,15 +26,20 @@ def analyze_sequence_dynamically(request: PredictionRequest, db: Session = Depen
         "db_name": request.db_name
     }
     
-    try:
-        recent_log_keys = fetch_logs_dynamically(credentials, request.table_name, limit=10)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to fetch logs: {str(e)}")
+    if request.sequence_override:
+        if len(request.sequence_override) != 10:
+            raise HTTPException(status_code=400, detail="Override sequence must be exactly 10 logs.")
+        sequence_window = request.sequence_override
+    else:
+        try:
+            recent_log_keys = fetch_logs_dynamically(credentials, request.table_name, limit=10)
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Failed to fetch logs: {str(e)}")
 
-    if len(recent_log_keys) < 10:
-        raise HTTPException(status_code=400, detail="Not enough historical logs to establish a sequence.")
-    
-    sequence_window = recent_log_keys[-10:]
+        if len(recent_log_keys) < 10:
+            raise HTTPException(status_code=400, detail="Not enough historical logs to establish a sequence.")
+        
+        sequence_window = recent_log_keys[-10:]
     
     try:
         is_fault, anomaly_score, conf_score = predict_fault(
