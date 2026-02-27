@@ -1,0 +1,25 @@
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Git and OS files
+.git/
+.gitignore
+.DS_Store
+
+# Environment variables (Never copy secrets into the image)
+.env
+
+# Vercel cache
+.vercel/
+
+# IDE files
+.vscode/
+.idea/
