@@ -1,7 +1,6 @@
 import psycopg2
 from psycopg2 import sql
 
-# Database connection details
 DB_CONFIG = {
     "host": "localhost",
     "database": "swiftops",
@@ -10,15 +9,13 @@ DB_CONFIG = {
     "port": 5432
 }
 
-TABLE_NAME = "user_model_records"
+TABLE_NAME = "historical_logs"
 
 def get_table_data():
     try:
-        # Connect to database
         conn = psycopg2.connect(**DB_CONFIG)
         cursor = conn.cursor()
 
-        # Safe query using psycopg2 SQL module
         query = sql.SQL("SELECT * FROM {}").format(
             sql.Identifier(TABLE_NAME)
         )
@@ -27,7 +24,7 @@ def get_table_data():
         rows = cursor.fetchall()
         columns = [desc[0] for desc in cursor.description]
 
-        print(f"\n📌 Table: {TABLE_NAME}")
+        print(f"\nTable: {TABLE_NAME}")
         print("Columns:", columns)
         print("-" * 50)
 

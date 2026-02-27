@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 
-class DynamicDBRequest(BaseModel):
+class PredictionRequest(BaseModel):
+    user_id: str
     db_host: str
     db_port: str
     db_user: str
@@ -10,8 +11,11 @@ class DynamicDBRequest(BaseModel):
     incoming_log_key: int
 
 class PredictionResponse(BaseModel):
-    anomaly_score: float
     is_fault: bool
+    anomaly_score: float
+    confidence_score: float
+    logs_causing_anomaly: list[int]
+    incident_report: str | None = None
     status: str
 
 class TrainingRequest(BaseModel):

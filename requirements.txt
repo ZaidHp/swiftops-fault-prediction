@@ -10,3 +10,5 @@ numpy
 pydantic
 
 pandas
+
+google-generativeai
