@@ -1,7 +1,7 @@
 import os
 import google.generativeai as genai
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyB0NAND52UshIFXFmRrcgg8nfPwe1xXAAY")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 genai.configure(api_key=GEMINI_API_KEY)
 
 def generate_incident_report(log_texts: list) -> str:
